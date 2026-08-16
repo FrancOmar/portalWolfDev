@@ -1,3 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import 'tailwindcss';
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+
+@theme {
+  --color-wolf-navy: #071B4A;
+  --color-wolf-blue-tech: #0047C8;
+  --color-wolf-blue-electric: #006BFF;
+  --color-wolf-green: #009B58;
+  --color-wolf-green-light: #16B76A;
+  --color-wolf-bg-light: #F5F7FB;
+  --color-wolf-text: #101D42;
+  
+  --font-sans: "Inter", "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+/* Global resets and utility styles */
+body {
+  background-color: var(--color-wolf-bg-light);
+  color: var(--color-wolf-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-wolf-bg-light);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
