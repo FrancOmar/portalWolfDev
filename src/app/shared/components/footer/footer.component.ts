@@ -1,11 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
 import { ContentService } from '../../../core/services/content.service';
+import { VisitorCounterService } from '../../../core/services/visitor-counter.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   template: `
     <footer class="bg-wolf-navy text-white/80 border-t border-white/5 pt-16 pb-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,10 +15,7 @@ import { ContentService } from '../../../core/services/content.service';
           <!-- Column 1: Brand & Tagline -->
           <div class="md:col-span-1 space-y-4">
             <a routerLink="/" class="flex items-center gap-3">
-              <svg class="h-8 w-8 text-wolf-green" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 10L80 35L70 50L85 65L50 90L15 65L30 50L20 35L50 10Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-                <circle cx="50" cy="40" r="8" fill="#009B58"/>
-              </svg>
+              <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-9 w-9 rounded-full object-cover border border-white/10" />
               <div class="flex flex-col">
                 <span class="font-extrabold text-lg tracking-wider text-white">WOLF</span>
                 <span class="text-[9px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">DEV STUDIO</span>
@@ -102,8 +101,13 @@ import { ContentService } from '../../../core/services/content.service';
 
         <!-- Copyright -->
         <div class="border-t border-white/5 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-          <div>
-            &copy; {{ currentYear }} {{ config().companyName }}. Todos los derechos reservados.
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <span>&copy; {{ currentYear }} {{ config().companyName }}. Todos los derechos reservados.</span>
+            <span class="hidden sm:inline text-white/10">|</span>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-wolf-green-light">
+              <span class="h-1.5 w-1.5 rounded-full bg-wolf-green animate-pulse"></span>
+              <span>Visitas: {{ visitCount() | number }}</span>
+            </div>
           </div>
           <div class="flex gap-4">
             <a routerLink="/" class="hover:text-white transition-colors">Términos de Servicio</a>
@@ -117,6 +121,9 @@ import { ContentService } from '../../../core/services/content.service';
 })
 export class FooterComponent {
   private readonly contentService = inject(ContentService);
+  private readonly visitorService = inject(VisitorCounterService);
+
   readonly config = this.contentService.config;
+  readonly visitCount = this.visitorService.visitCount;
   readonly currentYear = new Date().getFullYear();
 }

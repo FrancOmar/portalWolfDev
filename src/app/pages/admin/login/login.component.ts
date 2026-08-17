@@ -19,10 +19,7 @@ import { AuthService } from '../../../core/services/auth.service';
         <!-- Logo Header -->
         <div class="text-center space-y-2">
           <div class="flex items-center justify-center gap-3">
-            <svg class="h-10 w-10 text-wolf-green" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M50 10L80 35L70 50L85 65L50 90L15 65L30 50L20 35L50 10Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-              <circle cx="50" cy="40" r="8" fill="#009B58"/>
-            </svg>
+            <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-12 w-12 rounded-full object-cover border border-gray-200 shadow-sm" />
             <div class="flex flex-col text-left">
               <span class="font-extrabold text-xl tracking-wider text-wolf-navy">WOLF</span>
               <span class="text-[10px] tracking-[0.25em] text-wolf-green font-semibold -mt-1">CMS MANAGER</span>

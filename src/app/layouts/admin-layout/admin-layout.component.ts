@@ -18,10 +18,7 @@ interface SidebarItem {
       <aside class="hidden lg:flex flex-col w-64 bg-wolf-navy text-white flex-shrink-0 border-r border-white/5">
         <!-- Sidebar Brand -->
         <div class="h-20 flex items-center px-6 gap-3 border-b border-white/5">
-          <svg class="h-8 w-8 text-wolf-green" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 10L80 35L70 50L85 65L50 90L15 65L30 50L20 35L50 10Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-            <circle cx="50" cy="40" r="8" fill="#009B58"/>
-          </svg>
+          <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-9 w-9 rounded-full object-cover border border-white/10" />
           <div class="flex flex-col">
             <span class="font-extrabold text-lg tracking-wider text-white">WOLF</span>
             <span class="text-[9px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">CMS PANEL</span>
@@ -65,10 +62,7 @@ interface SidebarItem {
           <!-- Drawer Content -->
           <aside class="relative flex flex-col w-64 bg-wolf-navy text-white h-full max-w-xs shadow-2xl z-50 border-r border-white/5 animate-slide-in">
             <div class="h-20 flex items-center px-6 gap-3 border-b border-white/5">
-              <svg class="h-8 w-8 text-wolf-green" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 10L80 35L70 50L85 65L50 90L15 65L30 50L20 35L50 10Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-                <circle cx="50" cy="40" r="8" fill="#009B58"/>
-              </svg>
+              <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-9 w-9 rounded-full object-cover border border-white/10" />
               <div class="flex flex-col">
                 <span class="font-extrabold text-lg tracking-wider text-white">WOLF</span>
                 <span class="text-[9px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">CMS PANEL</span>

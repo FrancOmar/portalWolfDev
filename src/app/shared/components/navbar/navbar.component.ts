@@ -12,13 +12,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <!-- Logo -->
           <div class="flex-shrink-0 flex items-center">
             <a routerLink="/" class="flex items-center gap-3 group">
-              <!-- SVG Wolf Icon (Modern Geometric style) -->
-              <svg class="h-10 w-10 text-wolf-green transition-transform duration-300 group-hover:scale-110" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 10L80 35L70 50L85 65L50 90L15 65L30 50L20 35L50 10Z" fill="currentColor" opacity="0.15"/>
-                <path d="M50 15L75 37L68 48L80 62L50 83L20 62L32 48L25 37L50 15Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M50 15V83" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-                <circle cx="50" cy="40" r="6" fill="#009B58"/>
-              </svg>
+              <!-- Actual Corporate Logo -->
+              <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-11 w-11 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-105" />
               <div class="flex flex-col">
                 <span class="font-extrabold text-xl tracking-wider text-white group-hover:text-wolf-green transition-colors duration-200">WOLF</span>
                 <span class="text-[10px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">DEV STUDIO</span>

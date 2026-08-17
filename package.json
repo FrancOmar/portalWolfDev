@@ -20,6 +20,7 @@
     "@angular/router": "^21.2.0",
     "@primeng/themes": "^21.0.4",
     "chart.js": "^4.5.1",
+    "firebase": "^12.17.1",
     "primeicons": "^8.0.0",
     "primeng": "^22.0.0",
     "rxjs": "~7.8.0",
