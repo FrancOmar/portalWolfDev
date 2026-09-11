@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ContentService } from '../../../core/services/content.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,10 +14,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <div class="flex-shrink-0 flex items-center">
             <a routerLink="/" class="flex items-center gap-3 group">
               <!-- Actual Corporate Logo -->
-              <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-11 w-11 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-105" />
+              <img [src]="config().brandLogo || 'logo.jpg'" [alt]="config().companyName" class="h-11 w-11 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-105" />
               <div class="flex flex-col">
-                <span class="font-extrabold text-xl tracking-wider text-white group-hover:text-wolf-green transition-colors duration-200">WOLF</span>
-                <span class="text-[10px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">DEV STUDIO</span>
+                <span class="font-extrabold text-xl tracking-wider text-white group-hover:text-wolf-green transition-colors duration-200">{{ brandTitle }}</span>
+                <span class="text-[10px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">{{ brandSubtitle }}</span>
               </div>
             </a>
           </div>
@@ -78,7 +79,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   `
 })
 export class NavbarComponent {
+  private readonly contentService = inject(ContentService);
+
+  readonly config = this.contentService.config;
   readonly isOpen = signal(false);
+
+  get brandTitle(): string {
+    return this.config().companyName.split(' ')[0] || 'WOLF';
+  }
+
+  get brandSubtitle(): string {
+    return this.config().companyName.split(' ').slice(1).join(' ') || 'DEV STUDIO';
+  }
 
   toggleMenu() {
     this.isOpen.update(val => !val);

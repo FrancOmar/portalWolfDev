@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, inject, signal } from '@angular/core';
 import { SiteConfiguration } from '../models/site-config.model';
 import { ContactMessage } from '../models/contact-message.model';
 
@@ -6,12 +7,22 @@ import { ContactMessage } from '../models/contact-message.model';
   providedIn: 'root'
 })
 export class ContentService {
+  private readonly document = inject(DOCUMENT);
   private readonly configStorageKey = 'wolf_site_config';
   private readonly messagesStorageKey = 'wolf_contact_messages';
 
-  private readonly configState = signal<SiteConfiguration>({
+  private readonly defaultConfig: SiteConfiguration = {
     heroTitle: 'Transformamos ideas en soluciones digitales',
     heroDescription: 'Desarrollamos aplicaciones web, móviles y soluciones tecnológicas modernas, seguras y escalables para impulsar tu negocio.',
+    brandLogo: 'logo.jpg',
+    siteIcon: 'logo.jpg',
+    colorNavy: '#071B4A',
+    colorBlueTech: '#0047C8',
+    colorBlueElectric: '#006BFF',
+    colorGreen: '#009B58',
+    colorGreenLight: '#16B76A',
+    colorBgLight: '#F5F7FB',
+    colorText: '#101D42',
     companyName: 'WOLF DEV STUDIO',
     slogan: 'Código • Innovación • Soluciones',
     aboutText: 'Somos un equipo apasionado de desarrolladores, diseñadores y estrategas digitales dedicados a crear productos de software excepcionales que resuelven problemas del mundo real y potencian el crecimiento empresarial.',
@@ -25,7 +36,9 @@ export class ContentService {
     instagramUrl: 'https://instagram.com/wolfdevstudio',
     linkedinUrl: 'https://linkedin.com/company/wolfdevstudio',
     githubUrl: 'https://github.com/wolfdevstudio'
-  });
+  };
+
+  private readonly configState = signal<SiteConfiguration>(this.defaultConfig);
 
   private readonly messagesState = signal<ContactMessage[]>([]);
 
@@ -41,12 +54,15 @@ export class ContentService {
     const stored = localStorage.getItem(this.configStorageKey);
     if (stored) {
       try {
-        this.configState.set(JSON.parse(stored));
+        const config = { ...this.defaultConfig, ...JSON.parse(stored) };
+        this.configState.set(config);
+        this.applyBranding(config);
       } catch (e) {
-        // Fallback
+        this.applyBranding(this.configState());
       }
     } else {
       this.saveConfigToStorage(this.configState());
+      this.applyBranding(this.configState());
     }
   }
 
@@ -61,7 +77,30 @@ export class ContentService {
     };
     this.configState.set(updated);
     this.saveConfigToStorage(updated);
+    this.applyBranding(updated);
     return updated;
+  }
+
+  private applyBranding(config: SiteConfiguration) {
+    const root = this.document.documentElement;
+    root.style.setProperty('--color-wolf-navy', config.colorNavy || this.defaultConfig.colorNavy!);
+    root.style.setProperty('--color-wolf-blue-tech', config.colorBlueTech || this.defaultConfig.colorBlueTech!);
+    root.style.setProperty('--color-wolf-blue-electric', config.colorBlueElectric || this.defaultConfig.colorBlueElectric!);
+    root.style.setProperty('--color-wolf-green', config.colorGreen || this.defaultConfig.colorGreen!);
+    root.style.setProperty('--color-wolf-green-light', config.colorGreenLight || this.defaultConfig.colorGreenLight!);
+    root.style.setProperty('--color-wolf-bg-light', config.colorBgLight || this.defaultConfig.colorBgLight!);
+    root.style.setProperty('--color-wolf-text', config.colorText || this.defaultConfig.colorText!);
+
+    this.document.title = config.companyName || 'Portal Wolf Dev';
+
+    const iconHref = config.siteIcon || config.brandLogo || this.defaultConfig.siteIcon!;
+    let icon = this.document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!icon) {
+      icon = this.document.createElement('link');
+      icon.rel = 'icon';
+      this.document.head.appendChild(icon);
+    }
+    icon.href = iconHref;
   }
 
   private loadMessages() {

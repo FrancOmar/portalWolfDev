@@ -3,11 +3,12 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { ContentService } from '../../../core/services/content.service';
+import { ImageCropInputComponent } from '../../../shared/components/image-crop-input/image-crop-input.component';
 
 @Component({
   selector: 'app-contenido-mgmt',
   standalone: true,
-  imports: [ReactiveFormsModule, ToastModule],
+  imports: [ReactiveFormsModule, ToastModule, ImageCropInputComponent],
   providers: [MessageService],
   template: `
     <div class="space-y-8 text-left font-sans animate-fade-in">
@@ -22,9 +23,51 @@ import { ContentService } from '../../../core/services/content.service';
       <!-- Main Form -->
       <div class="bg-white rounded-3xl p-6 md:p-8 border border-gray-200 shadow-sm">
         <form [formGroup]="contentForm" (ngSubmit)="onSubmit()" class="space-y-8">
+          <!-- Section 0: Visual identity -->
+          <div class="space-y-4">
+            <h3 class="font-extrabold text-wolf-navy text-lg border-b border-gray-100 pb-2 flex items-center gap-2">
+              <i class="pi pi-palette text-wolf-green"></i> Identidad Visual
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <app-image-crop-input label="Logo de la Página" formControlName="brandLogo" aspectRatio="1 / 1" [outputWidth]="512"></app-image-crop-input>
+              <app-image-crop-input label="Icono de la Pestaña / Favicon" formControlName="siteIcon" aspectRatio="1 / 1" [outputWidth]="256"></app-image-crop-input>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="space-y-1.5">
+                <label for="colorNavy" class="text-xs font-bold text-gray-600 block">Color Principal</label>
+                <input id="colorNavy" type="color" formControlName="colorNavy" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorBlueTech" class="text-xs font-bold text-gray-600 block">Azul Técnico</label>
+                <input id="colorBlueTech" type="color" formControlName="colorBlueTech" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorBlueElectric" class="text-xs font-bold text-gray-600 block">Azul Eléctrico</label>
+                <input id="colorBlueElectric" type="color" formControlName="colorBlueElectric" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorGreen" class="text-xs font-bold text-gray-600 block">Color de Acción</label>
+                <input id="colorGreen" type="color" formControlName="colorGreen" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorGreenLight" class="text-xs font-bold text-gray-600 block">Acción Clara</label>
+                <input id="colorGreenLight" type="color" formControlName="colorGreenLight" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorBgLight" class="text-xs font-bold text-gray-600 block">Fondo Claro</label>
+                <input id="colorBgLight" type="color" formControlName="colorBgLight" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="colorText" class="text-xs font-bold text-gray-600 block">Texto Principal</label>
+                <input id="colorText" type="color" formControlName="colorText" class="h-11 w-full rounded-xl border border-gray-300 bg-white p-1 cursor-pointer" />
+              </div>
+            </div>
+          </div>
           
           <!-- Section 1: Hero Banner Copy -->
-          <div class="space-y-4">
+          <div class="space-y-4 pt-4 border-t border-gray-100">
             <h3 class="font-extrabold text-wolf-navy text-lg border-b border-gray-100 pb-2 flex items-center gap-2">
               <i class="pi pi-desktop text-wolf-blue-electric"></i> Portada Principal (Hero Banner)
             </h3>
@@ -179,6 +222,15 @@ export class ContenidoMgmtComponent implements OnInit {
     this.contentForm = this.fb.group({
       heroTitle: ['', [Validators.required]],
       heroDescription: ['', [Validators.required]],
+      brandLogo: [''],
+      siteIcon: [''],
+      colorNavy: ['#071B4A'],
+      colorBlueTech: ['#0047C8'],
+      colorBlueElectric: ['#006BFF'],
+      colorGreen: ['#009B58'],
+      colorGreenLight: ['#16B76A'],
+      colorBgLight: ['#F5F7FB'],
+      colorText: ['#101D42'],
       companyName: ['', [Validators.required]],
       slogan: ['', [Validators.required]],
       aboutText: ['', [Validators.required]],
@@ -200,6 +252,15 @@ export class ContenidoMgmtComponent implements OnInit {
     this.contentForm.patchValue({
       heroTitle: config.heroTitle,
       heroDescription: config.heroDescription,
+      brandLogo: config.brandLogo || '',
+      siteIcon: config.siteIcon || '',
+      colorNavy: config.colorNavy || '#071B4A',
+      colorBlueTech: config.colorBlueTech || '#0047C8',
+      colorBlueElectric: config.colorBlueElectric || '#006BFF',
+      colorGreen: config.colorGreen || '#009B58',
+      colorGreenLight: config.colorGreenLight || '#16B76A',
+      colorBgLight: config.colorBgLight || '#F5F7FB',
+      colorText: config.colorText || '#101D42',
       companyName: config.companyName,
       slogan: config.slogan,
       aboutText: config.aboutText,

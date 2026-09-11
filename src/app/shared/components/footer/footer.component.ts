@@ -15,10 +15,10 @@ import { VisitorCounterService } from '../../../core/services/visitor-counter.se
           <!-- Column 1: Brand & Tagline -->
           <div class="md:col-span-1 space-y-4">
             <a routerLink="/" class="flex items-center gap-3">
-              <img src="logo.jpg" alt="WOLF DEV STUDIO" class="h-9 w-9 rounded-full object-cover border border-white/10" />
+              <img [src]="config().brandLogo || 'logo.jpg'" [alt]="config().companyName" class="h-9 w-9 rounded-full object-cover border border-white/10" />
               <div class="flex flex-col">
-                <span class="font-extrabold text-lg tracking-wider text-white">WOLF</span>
-                <span class="text-[9px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">DEV STUDIO</span>
+                <span class="font-extrabold text-lg tracking-wider text-white">{{ brandTitle }}</span>
+                <span class="text-[9px] tracking-[0.25em] text-wolf-green-light font-semibold -mt-1">{{ brandSubtitle }}</span>
               </div>
             </a>
             <p class="text-sm text-gray-400 leading-relaxed">
@@ -126,4 +126,12 @@ export class FooterComponent {
   readonly config = this.contentService.config;
   readonly visitCount = this.visitorService.visitCount;
   readonly currentYear = new Date().getFullYear();
+
+  get brandTitle(): string {
+    return this.config().companyName.split(' ')[0] || 'WOLF';
+  }
+
+  get brandSubtitle(): string {
+    return this.config().companyName.split(' ').slice(1).join(' ') || 'DEV STUDIO';
+  }
 }

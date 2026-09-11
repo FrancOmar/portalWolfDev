@@ -6,11 +6,12 @@ import { MessageService } from 'primeng/api';
 import { CategoryService } from '../../../core/services/category.service';
 import { Category } from '../../../core/models/category.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { IconPickerComponent } from '../../../shared/components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-categorias-crud',
   standalone: true,
-  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent],
+  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent, IconPickerComponent],
   providers: [MessageService],
   template: `
     <div class="space-y-8 text-left font-sans">
@@ -106,11 +107,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                      class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric bg-gray-50" />
             </div>
 
-            <div class="space-y-1.5">
-              <label for="icon" class="text-xs font-bold text-gray-600 block">Icono PrimeIcons</label>
-              <input id="icon" type="text" formControlName="icon" placeholder="Ej. pi pi-box"
-                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
-            </div>
+            <app-icon-picker label="Icono de la Categoría" formControlName="icon" fallbackIcon="pi pi-folder"></app-icon-picker>
 
             <div class="space-y-1.5">
               <label for="description" class="text-xs font-bold text-gray-600 block">Descripción</label>

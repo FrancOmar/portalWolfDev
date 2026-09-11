@@ -7,11 +7,12 @@ import { ServiceService } from '../../../core/services/service.service';
 import { Service } from '../../../core/models/service.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { ImageCropInputComponent } from '../../../shared/components/image-crop-input/image-crop-input.component';
+import { IconPickerComponent } from '../../../shared/components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-servicios-crud',
   standalone: true,
-  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent, ImageCropInputComponent],
+  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent, ImageCropInputComponent, IconPickerComponent],
   providers: [MessageService],
   template: `
     <div class="space-y-8 text-left font-sans">
@@ -105,11 +106,7 @@ import { ImageCropInputComponent } from '../../../shared/components/image-crop-i
                      class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
             </div>
 
-            <div class="space-y-1.5">
-              <label for="icon" class="text-xs font-bold text-gray-600 block">Icono PrimeIcons</label>
-              <input id="icon" type="text" formControlName="icon" placeholder="Ej. pi pi-desktop"
-                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
-            </div>
+            <app-icon-picker label="Icono del Servicio" formControlName="icon" fallbackIcon="pi pi-desktop"></app-icon-picker>
 
             <app-image-crop-input label="Imagen del Servicio" formControlName="image" aspectRatio="16 / 10"></app-image-crop-input>
 
