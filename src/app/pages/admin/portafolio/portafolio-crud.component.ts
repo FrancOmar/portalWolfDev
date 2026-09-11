@@ -9,11 +9,12 @@ import { TechnologyService } from '../../../core/services/technology.service';
 import { Project } from '../../../core/models/project.model';
 import { Technology } from '../../../core/models/technology.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { ImageCropInputComponent } from '../../../shared/components/image-crop-input/image-crop-input.component';
 
 @Component({
   selector: 'app-portafolio-crud',
   standalone: true,
-  imports: [ReactiveFormsModule, TableModule, MultiSelectModule, ToastModule, ConfirmDialogComponent],
+  imports: [ReactiveFormsModule, TableModule, MultiSelectModule, ToastModule, ConfirmDialogComponent, ImageCropInputComponent],
   providers: [MessageService],
   template: `
     <div class="space-y-8 text-left font-sans">
@@ -48,7 +49,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       @if (view() === 'list') {
         <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
           <p-table [value]="projects()" [rows]="6" [paginator]="true" class="w-full text-sm">
-            <ng-template pTemplate="header">
+            <ng-template #header>
               <tr class="border-b border-gray-200 bg-gray-50/50 text-gray-400 font-mono text-xs uppercase tracking-wider">
                 <th class="p-4 font-semibold">Portada</th>
                 <th class="p-4 font-semibold">Nombre</th>
@@ -58,7 +59,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 <th class="p-4 font-semibold text-center">Acciones</th>
               </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-proj>
+            <ng-template #body let-proj>
               <tr class="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
                 <td class="p-4">
                   <div class="h-10 w-16 rounded bg-gray-100 border border-gray-200 overflow-hidden">
@@ -84,6 +85,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                       <i class="pi pi-trash text-base"></i>
                     </button>
                   </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="6" class="p-10 text-center text-gray-400">
+                  No hay proyectos registrados en el portafolio.
                 </td>
               </tr>
             </ng-template>
@@ -134,11 +142,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 
               <!-- Media & Specs -->
               <div class="space-y-4">
-                <div class="space-y-1.5">
-                  <label for="coverImage" class="text-xs font-bold text-gray-600 block">URL Imagen Portada *</label>
-                  <input id="coverImage" type="text" formControlName="coverImage"
-                         class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
-                </div>
+                <app-image-crop-input label="Imagen Portada" formControlName="coverImage" [required]="true" aspectRatio="16 / 9"></app-image-crop-input>
 
                 <div class="space-y-1.5">
                   <label for="link" class="text-xs font-bold text-gray-600 block">Enlace URL del Proyecto (En vivo)</label>

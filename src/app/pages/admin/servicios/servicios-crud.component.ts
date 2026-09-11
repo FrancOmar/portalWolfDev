@@ -6,11 +6,12 @@ import { MessageService } from 'primeng/api';
 import { ServiceService } from '../../../core/services/service.service';
 import { Service } from '../../../core/models/service.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { ImageCropInputComponent } from '../../../shared/components/image-crop-input/image-crop-input.component';
 
 @Component({
   selector: 'app-servicios-crud',
   standalone: true,
-  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent],
+  imports: [ReactiveFormsModule, TableModule, ToastModule, ConfirmDialogComponent, ImageCropInputComponent],
   providers: [MessageService],
   template: `
     <div class="space-y-8 text-left font-sans">
@@ -37,7 +38,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
         <!-- Table Column -->
         <div class="lg:col-span-8 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden h-fit">
           <p-table [value]="services()" [rows]="6" [paginator]="true" class="w-full text-sm">
-            <ng-template pTemplate="header">
+            <ng-template #header>
               <tr class="border-b border-gray-200 bg-gray-50/50 text-gray-400 font-mono text-xs uppercase tracking-wider">
                 <th class="p-4 font-semibold">Icono</th>
                 <th class="p-4 font-semibold">Nombre</th>
@@ -46,11 +47,15 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 <th class="p-4 font-semibold text-center">Acciones</th>
               </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-srv>
+            <ng-template #body let-srv>
               <tr class="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
                 <td class="p-4">
-                  <div class="h-9 w-9 rounded-xl bg-gray-100 flex items-center justify-center text-wolf-blue-electric">
-                    <i [class]="srv.icon || 'pi pi-desktop'"></i>
+                  <div class="h-9 w-9 rounded-xl bg-gray-100 flex items-center justify-center text-wolf-blue-electric overflow-hidden">
+                    @if (srv.image) {
+                      <img [src]="srv.image" [alt]="srv.name" class="w-full h-full object-cover" />
+                    } @else {
+                      <i [class]="srv.icon || 'pi pi-desktop'"></i>
+                    }
                   </div>
                 </td>
                 <td class="p-4 font-bold text-wolf-navy">{{ srv.name }}</td>
@@ -71,6 +76,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                       <i class="pi pi-trash text-base"></i>
                     </button>
                   </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="5" class="p-10 text-center text-gray-400">
+                  No hay servicios registrados.
                 </td>
               </tr>
             </ng-template>
@@ -98,6 +110,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
               <input id="icon" type="text" formControlName="icon" placeholder="Ej. pi pi-desktop"
                      class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
             </div>
+
+            <app-image-crop-input label="Imagen del Servicio" formControlName="image" aspectRatio="16 / 10"></app-image-crop-input>
 
             <div class="space-y-1.5">
               <label for="order" class="text-xs font-bold text-gray-600 block">Orden de Aparición *</label>
@@ -145,7 +159,9 @@ export class ServiciosCrudComponent implements OnInit {
   private readonly serviceService = inject(ServiceService);
   private readonly messageService = inject(MessageService);
 
-  readonly services = computed(() => this.serviceService.services());
+  readonly services = computed(() =>
+    [...this.serviceService.services()].sort((a, b) => a.order - b.order || b.id - a.id)
+  );
   readonly isEditing = signal(false);
 
   // Delete control signals
@@ -163,6 +179,7 @@ export class ServiciosCrudComponent implements OnInit {
     this.serviceForm = this.fb.group({
       name: ['', [Validators.required]],
       icon: ['pi pi-desktop', [Validators.required]],
+      image: [''],
       order: [1, [Validators.required, Validators.min(1)]],
       description: ['', [Validators.required]],
       status: ['active', [Validators.required]]
@@ -175,6 +192,7 @@ export class ServiciosCrudComponent implements OnInit {
     this.serviceForm.patchValue({
       name: srv.name,
       icon: srv.icon || 'pi pi-desktop',
+      image: srv.image || '',
       order: srv.order,
       description: srv.description,
       status: srv.status
@@ -186,6 +204,7 @@ export class ServiciosCrudComponent implements OnInit {
     this.isEditing.set(false);
     this.serviceForm.reset({
       icon: 'pi pi-desktop',
+      image: '',
       order: 1,
       status: 'active'
     });
@@ -245,6 +264,7 @@ export class ServiciosCrudComponent implements OnInit {
       this.messageService.add({ severity: 'success', summary: 'Creado', detail: 'Nuevo servicio registrado con éxito.' });
       this.serviceForm.reset({
         icon: 'pi pi-desktop',
+        image: '',
         order: 1,
         status: 'active'
       });

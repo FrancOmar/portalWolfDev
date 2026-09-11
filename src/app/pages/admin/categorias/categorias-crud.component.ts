@@ -37,7 +37,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
         <!-- Table Column -->
         <div class="lg:col-span-8 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden h-fit">
           <p-table [value]="categories()" [rows]="6" [paginator]="true" class="w-full text-sm">
-            <ng-template pTemplate="header">
+            <ng-template #header>
               <tr class="border-b border-gray-200 bg-gray-50/50 text-gray-400 font-mono text-xs uppercase tracking-wider">
                 <th class="p-4 font-semibold">Icono</th>
                 <th class="p-4 font-semibold">Nombre</th>
@@ -46,7 +46,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 <th class="p-4 font-semibold text-center">Acciones</th>
               </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-cat>
+            <ng-template #body let-cat>
               <tr class="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
                 <td class="p-4">
                   <div class="h-9 w-9 rounded-xl bg-gray-100 flex items-center justify-center text-wolf-blue-tech">
@@ -71,6 +71,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                       <i class="pi pi-trash text-base"></i>
                     </button>
                   </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="5" class="p-10 text-center text-gray-400">
+                  No hay categorías registradas.
                 </td>
               </tr>
             </ng-template>

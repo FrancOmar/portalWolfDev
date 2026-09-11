@@ -11,6 +11,7 @@ import { System } from '../../../core/models/system.model';
 import { Feature } from '../../../core/models/feature.model';
 import { Technology } from '../../../core/models/technology.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { ImageCropInputComponent } from '../../../shared/components/image-crop-input/image-crop-input.component';
 
 @Component({
   selector: 'app-sistemas-crud',
@@ -21,7 +22,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     TableModule,
     MultiSelectModule,
     ToastModule,
-    ConfirmDialogComponent
+    ConfirmDialogComponent,
+    ImageCropInputComponent
   ],
   providers: [MessageService],
   template: `
@@ -59,7 +61,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
           <p-table [value]="systems()" [rows]="8" [paginator]="true" 
                    [globalFilterFields]="['name', 'slogan', 'shortDescription']"
                    class="w-full text-sm">
-            <ng-template pTemplate="header">
+            <ng-template #header>
               <tr class="border-b border-gray-200 bg-gray-50/50 text-gray-400 font-mono text-xs uppercase tracking-wider">
                 <th class="p-4 font-semibold">Imagen</th>
                 <th class="p-4 font-semibold">Nombre</th>
@@ -69,7 +71,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 <th class="p-4 font-semibold text-center">Acciones</th>
               </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-sys>
+            <ng-template #body let-sys>
               <tr class="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
                 <td class="p-4">
                   <div class="h-12 w-20 rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
@@ -101,6 +103,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                       <i class="pi pi-trash text-base"></i>
                     </button>
                   </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="6" class="p-10 text-center text-gray-400">
+                  No hay sistemas registrados.
                 </td>
               </tr>
             </ng-template>
@@ -175,17 +184,9 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                   <i class="pi pi-images text-wolf-blue-tech"></i> Multimedia & Galería
                 </h3>
 
-                <div class="space-y-1.5">
-                  <label for="coverImage" class="text-xs font-bold text-gray-600 block">URL Imagen Principal (Cover) *</label>
-                  <input id="coverImage" type="text" formControlName="coverImage"
-                         class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
-                </div>
+                <app-image-crop-input label="Imagen Principal (Cover)" formControlName="coverImage" [required]="true" aspectRatio="16 / 9"></app-image-crop-input>
 
-                <div class="space-y-1.5">
-                  <label for="bannerImage" class="text-xs font-bold text-gray-600 block">URL Imagen de Banner (Fondo Detalle)</label>
-                  <input id="bannerImage" type="text" formControlName="bannerImage"
-                         class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-wolf-blue-electric" />
-                </div>
+                <app-image-crop-input label="Imagen de Banner (Fondo Detalle)" formControlName="bannerImage" aspectRatio="21 / 9"></app-image-crop-input>
 
                 <div class="space-y-1.5">
                   <label for="galleryUrls" class="text-xs font-bold text-gray-600 block">Galería (URLs separadas por comas)</label>

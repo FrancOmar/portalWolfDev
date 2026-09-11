@@ -9,9 +9,13 @@ import { Service } from '../../../core/models/service.model';
       <!-- Top Accent Bar -->
       <div class="absolute top-0 left-0 w-full h-1.5 bg-wolf-blue-tech opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-      <!-- Icon Container -->
-      <div class="h-12 w-12 rounded-2xl bg-wolf-blue-electric/10 text-wolf-blue-electric flex items-center justify-center transition-all duration-300 group-hover:bg-wolf-green/10 group-hover:text-wolf-green">
-        <i [class]="service().icon + ' text-2xl'"></i>
+      <!-- Media / Icon Container -->
+      <div class="h-14 w-14 rounded-2xl bg-wolf-blue-electric/10 text-wolf-blue-electric flex items-center justify-center transition-all duration-300 group-hover:bg-wolf-green/10 group-hover:text-wolf-green overflow-hidden">
+        @if (service().image) {
+          <img [src]="service().image" [alt]="service().name" class="w-full h-full object-cover" />
+        } @else {
+          <i [class]="service().icon + ' text-2xl'"></i>
+        }
       </div>
 
       <!-- Title & Description -->
